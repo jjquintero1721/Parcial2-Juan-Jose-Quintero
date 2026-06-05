@@ -15,3 +15,13 @@ def test_amount_above_maximum_raises_error():
 def test_valid_amount_returns_result():
     result = calculate_recharge(amount=1_000)
     assert result["amount"] == 1_000
+
+
+def test_amount_10000_gets_10_percent_bonus():
+    result = calculate_recharge(amount=10_000)
+    assert result["bonus_percent"] == 10
+
+
+def test_amount_below_10000_gets_no_bonus():
+    result = calculate_recharge(amount=9_999)
+    assert result["bonus_percent"] == 0
