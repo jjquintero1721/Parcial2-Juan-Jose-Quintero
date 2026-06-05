@@ -25,3 +25,13 @@ def test_amount_10000_gets_10_percent_bonus():
 def test_amount_below_10000_gets_no_bonus():
     result = calculate_recharge(amount=9_999)
     assert result["bonus_percent"] == 0
+
+
+def test_amount_30000_gets_25_percent_bonus():
+    result = calculate_recharge(amount=30_000)
+    assert result["bonus_percent"] == 25
+
+
+def test_amount_29999_gets_10_percent_bonus():
+    result = calculate_recharge(amount=29_999)
+    assert result["bonus_percent"] == 10
