@@ -20,8 +20,11 @@ class RechargeUser(HttpUser):
 
     @task(1)
     def recharge_invalid(self):
-        self.client.post(
+        with self.client.post(
             "/recharge",
             json={"amount": 500},
             name="/recharge [invalid]",
-        )
+            catch_response=True,
+        ) as response:
+            if response.status_code == 422:
+                response.success()
